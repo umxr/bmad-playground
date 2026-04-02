@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bmad-playground - Design Direction Mockups</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f5f4;
+    color: #1c1917;
+    line-height: 1.5;
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #1c1917;
+    color: #fafaf9;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 100;
+    overflow-x: auto;
+  }
+  .nav h1 {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-right: 16px;
+  }
+  .nav button {
+    background: transparent;
+    border: 1px solid #44403c;
+    color: #d6d3d1;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .nav button:hover, .nav button.active {
+    background: #fafaf9;
+    color: #1c1917;
+    border-color: #fafaf9;
+  }
+
+  /* Mockup container */
+  .mockup-container {
+    padding-top: 60px;
+  }
+  .mockup-section {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 24px;
+  }
+  .mockup-section.active {
+    display: block;
+  }
+  .mockup-header {
+    max-width: 800px;
+    margin: 0 auto 32px;
+  }
+  .mockup-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .mockup-header p {
+    font-size: 14px;
+    color: #78716c;
+  }
+  .mockup-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .mockup-tags span {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #e7e5e4;
+    color: #57534e;
+  }
+
+  /* Phone + Desktop frames */
+  .frames {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .desktop-frame {
+    width: 640px;
+    min-height: 500px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+  }
+  .phone-frame {
+    width: 320px;
+    min-height: 568px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    border: 8px solid #1c1917;
+  }
+
+  /* ========================================
+     DIRECTION 1: Minimal Clean
+     ======================================== */
+  .d1 {
+    background: #ffffff;
+    padding: 48px 24px;
+  }
+  .d1 .app-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1c1917;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .d1 .input-area {
+    max-width: 480px;
+    margin: 0 auto 32px;
+  }
+  .d1 input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 1px solid #e7e5e4;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.15s;
+  }
+  .d1 input:focus {
+    border-color: #0d9488;
+  }
+  .d1 input::placeholder { color: #a8a29e; }
+  .d1 .task-list {
+    max-width: 480px;
+    margin: 0 auto;
+    list-style: none;
+  }
+  .d1 .task-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #f5f5f4;
+    gap: 12px;
+  }
+  .d1 .checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #d6d3d1;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .d1 .checkbox:hover { border-color: #0d9488; }
+  .d1 .checkbox.checked {
+    background: #0d9488;
+    border-color: #0d9488;
+  }
+  .d1 .task-text { flex: 1; font-size: 16px; }
+  .d1 .task-text.completed {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+  .d1 .delete-btn {
+    opacity: 0;
+    background: none;
+    border: none;
+    color: #a8a29e;
+    cursor: pointer;
+    font-size: 18px;
+    transition: opacity 0.15s;
+    padding: 4px;
+  }
+  .d1 .task-item:hover .delete-btn { opacity: 1; }
+
+  /* ========================================
+     DIRECTION 2: Card-Based
+     ======================================== */
+  .d2 {
+    background: #fafaf9;
+    padding: 48px 24px;
+  }
+  .d2 .app-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1c1917;
+    margin-bottom: 32px;
+    text-align: center;
+    letter-spacing: -0.3px;
+  }
+  .d2 .input-area {
+    max-width: 480px;
+    margin: 0 auto 24px;
+  }
+  .d2 input {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .d2 input::placeholder { color: #a8a29e; }
+  .d2 .task-list {
+    max-width: 480px;
+    margin: 0 auto;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .d2 .task-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    gap: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: box-shadow 0.15s;
+  }
+  .d2 .task-item:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .d2 .checkbox {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid #d6d3d1;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .d2 .checkbox:hover { border-color: #0d9488; }
+  .d2 .checkbox.checked {
+    background: #0d9488;
+    border-color: #0d9488;
+  }
+  .d2 .task-text { flex: 1; font-size: 15px; }
+  .d2 .task-text.completed {
+    text-decoration: line-through;
+    opacity: 0.45;
+  }
+  .d2 .delete-btn {
+    opacity: 0;
+    background: none;
+    border: none;
+    color: #a8a29e;
+    cursor: pointer;
+    font-size: 18px;
+    transition: opacity 0.15s;
+    padding: 4px;
+  }
+  .d2 .task-item:hover .delete-btn { opacity: 1; }
+
+  /* ========================================
+     DIRECTION 3: Bottom Input (Mobile-First)
+     ======================================== */
+  .d3 {
+    background: #ffffff;
+    padding: 48px 24px 96px;
+    position: relative;
+    min-height: 500px;
+  }
+  .d3 .app-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #78716c;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+  .d3 .task-list {
+    list-style: none;
+  }
+  .d3 .task-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #f5f5f4;
+    gap: 14px;
+  }
+  .d3 .checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #e7e5e4;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .d3 .checkbox:hover { border-color: #0d9488; }
+  .d3 .checkbox.checked {
+    background: #0d9488;
+    border-color: #0d9488;
+    color: white;
+    font-size: 12px;
+  }
+  .d3 .task-text { flex: 1; font-size: 16px; }
+  .d3 .task-text.completed {
+    text-decoration: line-through;
+    opacity: 0.4;
+  }
+  .d3 .delete-btn {
+    background: none;
+    border: none;
+    color: #d6d3d1;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px 8px;
+  }
+  .d3 .input-area {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 24px;
+    background: #ffffff;
+    border-top: 1px solid #e7e5e4;
+  }
+  .d3 input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 1px solid #e7e5e4;
+    border-radius: 24px;
+    outline: none;
+    font-family: inherit;
+    background: #fafaf9;
+  }
+  .d3 input:focus { border-color: #0d9488; background: #fff; }
+  .d3 input::placeholder { color: #a8a29e; }
+
+  /* ========================================
+     DIRECTION 4: Borderless Minimal
+     ======================================== */
+  .d4 {
+    background: #fafaf9;
+    padding: 64px 24px;
+  }
+  .d4 .app-title {
+    font-size: 28px;
+    font-weight: 300;
+    color: #1c1917;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .d4 .input-area {
+    max-width: 480px;
+    margin: 0 auto 40px;
+  }
+  .d4 input {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 18px;
+    border: none;
+    border-bottom: 2px solid #e7e5e4;
+    outline: none;
+    font-family: inherit;
+    background: transparent;
+    transition: border-color 0.15s;
+  }
+  .d4 input:focus { border-bottom-color: #0d9488; }
+  .d4 input::placeholder { color: #a8a29e; }
+  .d4 .task-list {
+    max-width: 480px;
+    margin: 0 auto;
+    list-style: none;
+  }
+  .d4 .task-item {
+    display: flex;
+    align-items: center;
+    padding: 18px 0;
+    gap: 16px;
+  }
+  .d4 .checkbox {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    border: 1.5px solid #a8a29e;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .d4 .checkbox:hover { border-color: #0d9488; }
+  .d4 .checkbox.checked {
+    background: #78716c;
+    border-color: #78716c;
+  }
+  .d4 .task-text {
+    flex: 1;
+    font-size: 17px;
+    font-weight: 300;
+  }
+  .d4 .task-text.completed {
+    text-decoration: line-through;
+    opacity: 0.35;
+  }
+  .d4 .delete-btn {
+    opacity: 0;
+    background: none;
+    border: none;
+    color: #a8a29e;
+    cursor: pointer;
+    font-size: 14px;
+    transition: opacity 0.15s;
+  }
+  .d4 .task-item:hover .delete-btn { opacity: 1; }
+
+  /* ========================================
+     DIRECTION 5: Dense & Efficient
+     ======================================== */
+  .d5 {
+    background: #ffffff;
+    padding: 32px 24px;
+  }
+  .d5 .app-header {
+    max-width: 520px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .d5 .app-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #57534e;
+  }
+  .d5 .task-count {
+    font-size: 12px;
+    color: #a8a29e;
+  }
+  .d5 .input-area {
+    max-width: 520px;
+    margin: 0 auto 12px;
+  }
+  .d5 input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid #e7e5e4;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+  }
+  .d5 input:focus { border-color: #0d9488; }
+  .d5 input::placeholder { color: #a8a29e; }
+  .d5 .task-list {
+    max-width: 520px;
+    margin: 0 auto;
+    list-style: none;
+  }
+  .d5 .task-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    gap: 10px;
+    border-bottom: 1px solid #fafaf9;
+  }
+  .d5 .checkbox {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1.5px solid #d6d3d1;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .d5 .checkbox:hover { border-color: #0d9488; }
+  .d5 .checkbox.checked {
+    background: #0d9488;
+    border-color: #0d9488;
+  }
+  .d5 .task-text { flex: 1; font-size: 14px; }
+  .d5 .task-text.completed {
+    text-decoration: line-through;
+    opacity: 0.45;
+  }
+  .d5 .delete-btn {
+    opacity: 0;
+    background: none;
+    border: none;
+    color: #a8a29e;
+    cursor: pointer;
+    font-size: 14px;
+    transition: opacity 0.15s;
+  }
+  .d5 .task-item:hover .delete-btn { opacity: 1; }
+
+  /* ========================================
+     DIRECTION 6: Warm & Grounded
+     ======================================== */
+  .d6 {
+    background: #f5f0eb;
+    padding: 48px 24px;
+  }
+  .d6 .app-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #292524;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .d6 .input-area {
+    max-width: 480px;
+    margin: 0 auto 28px;
+  }
+  .d6 input {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 16px;
+    border: 2px solid #d6cfc7;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    background: #fffcf9;
+    transition: border-color 0.15s;
+  }
+  .d6 input:focus { border-color: #92400e; }
+  .d6 input::placeholder { color: #a8a29e; }
+  .d6 .task-list {
+    max-width: 480px;
+    margin: 0 auto;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .d6 .task-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    background: #fffcf9;
+    border-radius: 10px;
+    gap: 14px;
+    border: 1px solid #e7e0d8;
+    transition: border-color 0.15s;
+  }
+  .d6 .task-item:hover { border-color: #d6cfc7; }
+  .d6 .checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #d6cfc7;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .d6 .checkbox:hover { border-color: #92400e; }
+  .d6 .checkbox.checked {
+    background: #92400e;
+    border-color: #92400e;
+  }
+  .d6 .task-text { flex: 1; font-size: 15px; color: #292524; }
+  .d6 .task-text.completed {
+    text-decoration: line-through;
+    opacity: 0.4;
+  }
+  .d6 .delete-btn {
+    opacity: 0;
+    background: none;
+    border: none;
+    color: #a8a29e;
+    cursor: pointer;
+    font-size: 16px;
+    transition: opacity 0.15s;
+  }
+  .d6 .task-item:hover .delete-btn { opacity: 1; }
+
+  /* ========================================
+     DIRECTION 7: Dark & Focused
+     ======================================== */
+  .d7 {
+    background: #1c1917;
+    padding: 48px 24px;
+    color: #e7e5e4;
+  }
+  .d7 .app-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fafaf9;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .d7 .input-area {
+    max-width: 480px;
+    margin: 0 auto 28px;
+  }
+  .d7 input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 1px solid #44403c;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    background: #292524;
+    color: #fafaf9;
+    transition: border-color 0.15s;
+  }
+  .d7 input:focus { border-color: #2dd4bf; }
+  .d7 input::placeholder { color: #78716c; }
+  .d7 .task-list {
+    max-width: 480px;
+    margin: 0 auto;
+    list-style: none;
+  }
+  .d7 .task-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #292524;
+    gap: 12px;
+  }
+  .d7 .checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #57534e;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .d7 .checkbox:hover { border-color: #2dd4bf; }
+  .d7 .checkbox.checked {
+    background: #2dd4bf;
+    border-color: #2dd4bf;
+  }
+  .d7 .task-text { flex: 1; font-size: 16px; color: #e7e5e4; }
+  .d7 .task-text.completed {
+    text-decoration: line-through;
+    opacity: 0.35;
+  }
+  .d7 .delete-btn {
+    opacity: 0;
+    background: none;
+    border: none;
+    color: #57534e;
+    cursor: pointer;
+    font-size: 18px;
+    transition: opacity 0.15s;
+  }
+  .d7 .task-item:hover .delete-btn { opacity: 1; }
+
+  /* ========================================
+     DIRECTION 8: Accent Line
+     ======================================== */
+  .d8 {
+    background: #ffffff;
+    padding: 48px 24px;
+  }
+  .d8 .accent-bar {
+    width: 48px;
+    height: 4px;
+    background: #0d9488;
+    border-radius: 2px;
+    margin: 0 auto 12px;
+  }
+  .d8 .app-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1c1917;
+    margin-bottom: 36px;
+    text-align: center;
+  }
+  .d8 .input-area {
+    max-width: 480px;
+    margin: 0 auto 28px;
+  }
+  .d8 input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 1px solid #e7e5e4;
+    border-left: 3px solid #0d9488;
+    border-radius: 4px;
+    outline: none;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .d8 input:focus {
+    border-color: #0d9488;
+    border-left: 3px solid #0d9488;
+  }
+  .d8 input::placeholder { color: #a8a29e; }
+  .d8 .task-list {
+    max-width: 480px;
+    margin: 0 auto;
+    list-style: none;
+  }
+  .d8 .task-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    gap: 12px;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    border-bottom: 1px solid #fafaf9;
+  }
+  .d8 .task-item:hover {
+    border-left-color: #e7e5e4;
+    background: #fafaf9;
+  }
+  .d8 .task-item.is-completed {
+    border-left-color: transparent;
+  }
+  .d8 .checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid #d6d3d1;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .d8 .checkbox:hover { border-color: #0d9488; }
+  .d8 .checkbox.checked {
+    background: #0d9488;
+    border-color: #0d9488;
+  }
+  .d8 .task-text { flex: 1; font-size: 16px; }
+  .d8 .task-text.completed {
+    text-decoration: line-through;
+    opacity: 0.45;
+  }
+  .d8 .delete-btn {
+    opacity: 0;
+    background: none;
+    border: none;
+    color: #a8a29e;
+    cursor: pointer;
+    font-size: 18px;
+    transition: opacity 0.15s;
+  }
+  .d8 .task-item:hover .delete-btn { opacity: 1; }
+
+  /* Error state example */
+  .error-msg {
+    font-size: 13px;
+    color: #b45309;
+    padding: 8px 0 0;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .error-msg.d7-error { color: #fbbf24; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .frames { flex-direction: column; align-items: center; }
+    .desktop-frame { width: 100%; max-width: 480px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <h1>bmad-playground Designs</h1>
+  <button class="active" onclick="show('d1')">1. Minimal Clean</button>
+  <button onclick="show('d2')">2. Card-Based</button>
+  <button onclick="show('d3')">3. Bottom Input</button>
+  <button onclick="show('d4')">4. Borderless</button>
+  <button onclick="show('d5')">5. Dense</button>
+  <button onclick="show('d6')">6. Warm</button>
+  <button onclick="show('d7')">7. Dark</button>
+  <button onclick="show('d8')">8. Accent Line</button>
+</nav>
+
+<div class="mockup-container">
+
+  <!-- DIRECTION 1: Minimal Clean -->
+  <section id="d1" class="mockup-section active">
+    <div class="mockup-header">
+      <h2>Direction 1: Minimal Clean</h2>
+      <p>Pure white canvas, thin borders, round checkboxes. Maximum whitespace, minimum visual noise. The platonic ideal of "just a list."</p>
+      <div class="mockup-tags">
+        <span>Top input</span>
+        <span>Round checkboxes</span>
+        <span>Line separators</span>
+        <span>High whitespace</span>
+      </div>
+    </div>
+    <div class="frames">
+      <div class="desktop-frame">
+        <div class="d1">
+          <div class="app-title">todos</div>
+          <div class="input-area">
+            <input type="text" placeholder="What needs to be done?">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call with design team</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review pull request #42</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Update dependencies</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <div class="d1" style="padding: 32px 16px;">
+          <div class="app-title">todos</div>
+          <div class="input-area">
+            <input type="text" placeholder="What needs to be done?">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call with design team</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review pull request #42</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTION 2: Card-Based -->
+  <section id="d2" class="mockup-section">
+    <div class="mockup-header">
+      <h2>Direction 2: Card-Based</h2>
+      <p>Each task is its own card with subtle shadow. Off-white background creates depth. Rounded corners give a softer, more modern feel.</p>
+      <div class="mockup-tags">
+        <span>Card per task</span>
+        <span>Rounded squares</span>
+        <span>Shadow depth</span>
+        <span>Soft edges</span>
+      </div>
+    </div>
+    <div class="frames">
+      <div class="desktop-frame">
+        <div class="d2">
+          <div class="app-title">todos</div>
+          <div class="input-area">
+            <input type="text" placeholder="What needs to be done?">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call with design team</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review pull request #42</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Update dependencies</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <div class="d2" style="padding: 32px 12px;">
+          <div class="app-title">todos</div>
+          <div class="input-area">
+            <input type="text" placeholder="What needs to be done?">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review PR #42</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTION 3: Bottom Input -->
+  <section id="d3" class="mockup-section">
+    <div class="mockup-header">
+      <h2>Direction 3: Bottom Input (Mobile-First)</h2>
+      <p>Input pinned to bottom like a chat app. Tasks grow upward. Optimized for thumb-reach on mobile. Pill-shaped input field.</p>
+      <div class="mockup-tags">
+        <span>Bottom input</span>
+        <span>Chat-like</span>
+        <span>Pill input</span>
+        <span>Thumb-friendly</span>
+      </div>
+    </div>
+    <div class="frames">
+      <div class="desktop-frame">
+        <div class="d3">
+          <div class="app-title">TODOS</div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call with design team</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked">&#10003;</div>
+              <span class="task-text completed">Review pull request #42</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked">&#10003;</div>
+              <span class="task-text completed">Update dependencies</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+          </ul>
+          <div class="input-area">
+            <input type="text" placeholder="Add a task...">
+          </div>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <div class="d3" style="padding: 24px 16px 80px;">
+          <div class="app-title">TODOS</div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked">&#10003;</div>
+              <span class="task-text completed">Review PR #42</span>
+            </li>
+          </ul>
+          <div class="input-area" style="padding: 12px 16px;">
+            <input type="text" placeholder="Add a task...">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTION 4: Borderless Minimal -->
+  <section id="d4" class="mockup-section">
+    <div class="mockup-header">
+      <h2>Direction 4: Borderless Minimal</h2>
+      <p>Ultra-minimal. No borders, no cards — just text and space. Underline input. Light font weight. The design disappears completely, leaving only content.</p>
+      <div class="mockup-tags">
+        <span>No borders</span>
+        <span>Underline input</span>
+        <span>Light weight</span>
+        <span>Ultra-minimal</span>
+      </div>
+    </div>
+    <div class="frames">
+      <div class="desktop-frame">
+        <div class="d4">
+          <div class="app-title">todos</div>
+          <div class="input-area">
+            <input type="text" placeholder="What needs to be done?">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call with design team</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review pull request #42</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Update dependencies</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <div class="d4" style="padding: 40px 16px;">
+          <div class="app-title" style="font-size: 24px;">todos</div>
+          <div class="input-area">
+            <input type="text" placeholder="What needs to be done?">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review PR #42</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTION 5: Dense & Efficient -->
+  <section id="d5" class="mockup-section">
+    <div class="mockup-header">
+      <h2>Direction 5: Dense & Efficient</h2>
+      <p>Compact layout prioritizing information density. Smaller text, tighter spacing, task count header. For comparison — this is the opposite of our "spacious" direction.</p>
+      <div class="mockup-tags">
+        <span>Compact</span>
+        <span>Small text</span>
+        <span>Task count</span>
+        <span>Efficient</span>
+      </div>
+    </div>
+    <div class="frames">
+      <div class="desktop-frame">
+        <div class="d5">
+          <div class="app-header">
+            <span class="app-title">todos</span>
+            <span class="task-count">3 active, 2 completed</span>
+          </div>
+          <div class="input-area">
+            <input type="text" placeholder="Add a task...">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call with design team</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review pull request #42</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Update dependencies</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <div class="d5" style="padding: 24px 12px;">
+          <div class="app-header">
+            <span class="app-title">todos</span>
+            <span class="task-count">3 active</span>
+          </div>
+          <div class="input-area">
+            <input type="text" placeholder="Add a task...">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review PR #42</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTION 6: Warm & Grounded -->
+  <section id="d6" class="mockup-section">
+    <div class="mockup-header">
+      <h2>Direction 6: Warm & Grounded</h2>
+      <p>Warm cream tones, amber accent, soft borders. Feels like a quality notebook. Grounded and tactile rather than cold and digital.</p>
+      <div class="mockup-tags">
+        <span>Warm palette</span>
+        <span>Cream background</span>
+        <span>Amber accent</span>
+        <span>Notebook feel</span>
+      </div>
+    </div>
+    <div class="frames">
+      <div class="desktop-frame">
+        <div class="d6">
+          <div class="app-title">todos</div>
+          <div class="input-area">
+            <input type="text" placeholder="What needs to be done?">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call with design team</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review pull request #42</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Update dependencies</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <div class="d6" style="padding: 32px 12px;">
+          <div class="app-title">todos</div>
+          <div class="input-area">
+            <input type="text" placeholder="What needs to be done?">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review PR #42</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTION 7: Dark & Focused -->
+  <section id="d7" class="mockup-section">
+    <div class="mockup-header">
+      <h2>Direction 7: Dark & Focused</h2>
+      <p>Dark background reduces visual noise and eye strain. Teal accent pops against dark surface. A preview of what dark mode could feel like.</p>
+      <div class="mockup-tags">
+        <span>Dark theme</span>
+        <span>Teal accent</span>
+        <span>Low eye strain</span>
+        <span>Focus mode</span>
+      </div>
+    </div>
+    <div class="frames">
+      <div class="desktop-frame">
+        <div class="d7">
+          <div class="app-title">todos</div>
+          <div class="input-area">
+            <input type="text" placeholder="What needs to be done?">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call with design team</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review pull request #42</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Update dependencies</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="phone-frame" style="border-color: #44403c;">
+        <div class="d7" style="padding: 32px 16px;">
+          <div class="app-title">todos</div>
+          <div class="input-area">
+            <input type="text" placeholder="What needs to be done?">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review PR #42</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTION 8: Accent Line -->
+  <section id="d8" class="mockup-section">
+    <div class="mockup-header">
+      <h2>Direction 8: Accent Line</h2>
+      <p>Subtle teal accent line on the left edge adds visual structure without weight. Hover reveals the line on active tasks. The accent bar at top provides minimal branding.</p>
+      <div class="mockup-tags">
+        <span>Left accent</span>
+        <span>Hover reveal</span>
+        <span>Top accent bar</span>
+        <span>Structured</span>
+      </div>
+    </div>
+    <div class="frames">
+      <div class="desktop-frame">
+        <div class="d8">
+          <div class="accent-bar"></div>
+          <div class="app-title">todos</div>
+          <div class="input-area">
+            <input type="text" placeholder="What needs to be done?">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call with design team</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item is-completed">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review pull request #42</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+            <li class="task-item is-completed">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Update dependencies</span>
+              <button class="delete-btn">&times;</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <div class="d8" style="padding: 32px 16px;">
+          <div class="accent-bar"></div>
+          <div class="app-title">todos</div>
+          <div class="input-area">
+            <input type="text" placeholder="What needs to be done?">
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Fix login redirect bug</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Schedule call</span>
+            </li>
+            <li class="task-item">
+              <div class="checkbox"></div>
+              <span class="task-text">Pick up groceries</span>
+            </li>
+            <li class="task-item is-completed">
+              <div class="checkbox checked"></div>
+              <span class="task-text completed">Review PR #42</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.mockup-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>

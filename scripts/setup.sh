@@ -53,7 +53,7 @@ $COMPOSE_CMD up -d
 
 info "Waiting for Postgres to be ready..."
 RETRIES=30
-until docker compose exec db pg_isready -U postgres >/dev/null 2>&1; do
+until $COMPOSE_CMD exec db pg_isready -U postgres >/dev/null 2>&1; do
   RETRIES=$((RETRIES - 1))
   if [ "$RETRIES" -le 0 ]; then
     error "Postgres did not become ready in time. Check 'docker compose logs db'."

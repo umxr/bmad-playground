@@ -1,6 +1,6 @@
 import { FastifyPluginAsync } from 'fastify'
-import { getTodosResponseSchema, todoResponseSchema, createTodoBodySchema } from './schemas'
-import { getTodos, createTodo } from './handlers'
+import { getTodosResponseSchema, todoResponseSchema, createTodoBodySchema, todoParamsSchema, updateTodoBodySchema } from './schemas'
+import { getTodos, createTodo, updateTodo, deleteTodo } from './handlers'
 
 const todos: FastifyPluginAsync = async (fastify) => {
   fastify.get('/', {
@@ -19,6 +19,29 @@ const todos: FastifyPluginAsync = async (fastify) => {
   }, async (request, reply) => {
     return createTodo(fastify, request as any, reply)
   })
+
+  fastify.patch<{ Params: { id: string }; Body: { completed: boolean } }>(
+    '/:id',
+    {
+      schema: {
+        params: todoParamsSchema,
+        body: updateTodoBodySchema,
+        response: { 200: todoResponseSchema }
+      }
+    },
+    async (request, reply) => updateTodo(fastify, request, reply)
+  )
+
+  fastify.delete<{ Params: { id: string } }>(
+    '/:id',
+    {
+      schema: {
+        params: todoParamsSchema,
+        response: { 204: { type: 'null' } }
+      }
+    },
+    async (request, reply) => deleteTodo(fastify, request, reply)
+  )
 }
 
 export default todos

@@ -25,3 +25,25 @@
 - useTodos queryFn does not forward AbortSignal — TanStack Query passes signal via context but getTodos ignores it. Wire through for proper cancellation [client/src/hooks/useTodos.ts]
 - No integration tests for full mutation flow — component tests verify callbacks but don't test actual TanStack Query mutation + cache behavior [tests]
 - No test for optimistic update behavior — no test verifies item appears immediately before server response [tests]
+
+## Deferred from: code review of 2-1-toggle-completion-delete-todos-api (2026-04-03)
+
+- Schemas lack `additionalProperties: false` — `todoParamsSchema` and `updateTodoBodySchema` allow extra fields. Pre-existing convention from `createTodoBodySchema` [server/src/routes/todos/schemas.ts]
+- Optimistic rollback stores `undefined` on cache miss — `getQueryData` returns `undefined` when cache is empty, rollback sets cache to `undefined` instead of `[]`. Pre-existing pattern from `useCreateTodo` [client/src/hooks/useDeleteTodo.ts, useToggleTodo.ts]
+- Route schemas don't declare 404 response shape — PATCH and DELETE only define success response schemas. Fastify may strip or pass through 404 error bodies unvalidated. Pre-existing pattern [server/src/routes/todos/index.ts]
+- Client error handling discards server error details — `updateTodo` and `deleteTodo` throw generic errors, discarding structured `{ error, code, statusCode }` from server. Pre-existing pattern [client/src/api/todoApi.ts]
+- Inconsistent `request as any` vs typed request — existing `createTodo` route uses `as any` cast, new routes pass typed request directly. New code is improved; old code is tech debt [server/src/routes/todos/index.ts]
+
+## Deferred from: code review of 2-2-task-completion-deletion-ui (2026-04-03)
+
+- Delete button invisible to keyboard-only users on desktop until focused — `sm:opacity-0 sm:group-hover:opacity-100` hides button; `focus-visible:opacity-100` shows on focus but sighted keyboard users won't know it exists to tab to. Consider `:focus-within` on parent li. Spec design limitation [client/src/components/TaskItem.tsx]
+- `aria-label` with quoted text produces confusing screen reader output — template literal `Mark "${todo.text}" as complete` with user text containing quotes creates nested quotes. React escapes correctly (no XSS) but screen reader announces garbled text [client/src/components/TaskItem.tsx]
+- `transition-all` broader than spec intent — spec says "150ms CSS transition on both properties" (line-through + opacity); implementation uses `transition-all duration-150` which transitions all animatable properties [client/src/components/TaskItem.tsx]
+- No tests for rapid successive mutations or error state rendering — test suite covers happy-path single clicks only; no coverage for double-click, concurrent mutation, or pending/error visual states [client/src/components/TaskItem.test.tsx]
+
+## Deferred from: code review of 3-1-empty-state-loading-skeleton-error-display (2026-04-03)
+
+- InlineError retry buttons have no unique accessible label — two stacked InlineErrors both announce "retry" with no distinguishing context for screen readers [client/src/components/InlineError.tsx]
+- Skeleton flash race near 100ms boundary — skeleton can appear for one frame if data arrives just after threshold. Inherent to timeout approach, likely imperceptible [client/src/App.tsx]
+- Dynamic `aria-label` on `<ul>` between "Loading tasks" and "Task list" — `aria-busy` attribute would be more robust for screen readers [client/src/components/TaskList.tsx]
+- No test coverage for create-todo error + retry flow in App.test.tsx — tied to retry implementation fix [client/src/App.test.tsx]

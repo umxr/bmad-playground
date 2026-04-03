@@ -21,3 +21,19 @@ export const getTodosResponseSchema = {
   type: 'array',
   items: todoResponseSchema
 } as const
+
+export const todoParamsSchema = {
+  type: 'object',
+  required: ['id'],
+  properties: {
+    id: { type: 'string', format: 'uuid' },
+  },
+} as const
+
+export const updateTodoBodySchema = {
+  type: 'object',
+  required: ['completed'],
+  properties: {
+    completed: { type: 'boolean' },
+  },
+} as const

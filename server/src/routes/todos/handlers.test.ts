@@ -164,3 +164,238 @@ describe('POST /api/todos', () => {
     assert.equal(todos[0].text, 'Persisted task')
   })
 })
+
+describe('PATCH /api/todos/:id', () => {
+  let fastify: Awaited<ReturnType<typeof buildApp>>
+
+  before(async () => {
+    fastify = await buildApp()
+  })
+
+  after(async () => {
+    await fastify.close()
+  })
+
+  beforeEach(async () => {
+    await fastify.pg.query('DELETE FROM todos')
+  })
+
+  it('toggles completed false to true and returns 200 with updated todo', async () => {
+    const created = await fastify.inject({
+      method: 'POST',
+      url: '/api/todos',
+      payload: { text: 'Test toggle' }
+    })
+    const todo = created.json()
+    assert.equal(todo.completed, false)
+
+    const res = await fastify.inject({
+      method: 'PATCH',
+      url: `/api/todos/${todo.id}`,
+      payload: { completed: true }
+    })
+
+    assert.equal(res.statusCode, 200)
+    const updated = res.json()
+    assert.equal(updated.completed, true)
+    assert.equal(updated.id, todo.id)
+    assert.equal(updated.text, 'Test toggle')
+    assert.ok(updated.createdAt, 'should have createdAt')
+  })
+
+  it('toggles completed true to false and returns 200 with updated todo', async () => {
+    const created = await fastify.inject({
+      method: 'POST',
+      url: '/api/todos',
+      payload: { text: 'Test toggle back' }
+    })
+    const todo = created.json()
+
+    // First toggle to true
+    await fastify.inject({
+      method: 'PATCH',
+      url: `/api/todos/${todo.id}`,
+      payload: { completed: true }
+    })
+
+    // Then toggle back to false
+    const res = await fastify.inject({
+      method: 'PATCH',
+      url: `/api/todos/${todo.id}`,
+      payload: { completed: false }
+    })
+
+    assert.equal(res.statusCode, 200)
+    const updated = res.json()
+    assert.equal(updated.completed, false)
+  })
+
+  it('returns 400 for invalid UUID', async () => {
+    const res = await fastify.inject({
+      method: 'PATCH',
+      url: '/api/todos/not-a-uuid',
+      payload: { completed: true }
+    })
+
+    assert.equal(res.statusCode, 400)
+    const body = res.json()
+    assert.ok(body.error)
+    assert.equal(body.code, 'VALIDATION_ERROR')
+    assert.equal(body.statusCode, 400)
+  })
+
+  it('returns 404 for non-existent but valid UUID', async () => {
+    const res = await fastify.inject({
+      method: 'PATCH',
+      url: '/api/todos/00000000-0000-0000-0000-000000000000',
+      payload: { completed: true }
+    })
+
+    assert.equal(res.statusCode, 404)
+    const body = res.json()
+    assert.equal(body.error, 'Todo not found')
+    assert.equal(body.code, 'NOT_FOUND')
+    assert.equal(body.statusCode, 404)
+  })
+
+  it('returns 400 when completed field is missing', async () => {
+    const created = await fastify.inject({
+      method: 'POST',
+      url: '/api/todos',
+      payload: { text: 'Test missing field' }
+    })
+    const todo = created.json()
+
+    const res = await fastify.inject({
+      method: 'PATCH',
+      url: `/api/todos/${todo.id}`,
+      payload: {}
+    })
+
+    assert.equal(res.statusCode, 400)
+    const body = res.json()
+    assert.ok(body.error)
+    assert.equal(body.code, 'VALIDATION_ERROR')
+    assert.equal(body.statusCode, 400)
+  })
+
+  it('returns 400 when completed is not a boolean', async () => {
+    const created = await fastify.inject({
+      method: 'POST',
+      url: '/api/todos',
+      payload: { text: 'Test bad type' }
+    })
+    const todo = created.json()
+
+    const res = await fastify.inject({
+      method: 'PATCH',
+      url: `/api/todos/${todo.id}`,
+      payload: { completed: 'yes' }
+    })
+
+    assert.equal(res.statusCode, 400)
+    const body = res.json()
+    assert.ok(body.error)
+    assert.equal(body.code, 'VALIDATION_ERROR')
+    assert.equal(body.statusCode, 400)
+  })
+
+  it('response includes all required fields', async () => {
+    const created = await fastify.inject({
+      method: 'POST',
+      url: '/api/todos',
+      payload: { text: 'Test fields' }
+    })
+    const todo = created.json()
+
+    const res = await fastify.inject({
+      method: 'PATCH',
+      url: `/api/todos/${todo.id}`,
+      payload: { completed: true }
+    })
+
+    const updated = res.json()
+    assert.ok(updated.id, 'should have id')
+    assert.ok(updated.text, 'should have text')
+    assert.equal(typeof updated.completed, 'boolean')
+    assert.ok(updated.createdAt, 'should have createdAt')
+    assert.equal(updated.created_at, undefined, 'should not have snake_case field')
+  })
+})
+
+describe('DELETE /api/todos/:id', () => {
+  let fastify: Awaited<ReturnType<typeof buildApp>>
+
+  before(async () => {
+    fastify = await buildApp()
+  })
+
+  after(async () => {
+    await fastify.close()
+  })
+
+  beforeEach(async () => {
+    await fastify.pg.query('DELETE FROM todos')
+  })
+
+  it('deletes existing todo and returns 204 with no body', async () => {
+    const created = await fastify.inject({
+      method: 'POST',
+      url: '/api/todos',
+      payload: { text: 'To be deleted' }
+    })
+    const todo = created.json()
+
+    const res = await fastify.inject({
+      method: 'DELETE',
+      url: `/api/todos/${todo.id}`
+    })
+
+    assert.equal(res.statusCode, 204)
+    assert.equal(res.body, '')
+  })
+
+  it('returns 404 for non-existent todo with valid UUID', async () => {
+    const res = await fastify.inject({
+      method: 'DELETE',
+      url: '/api/todos/00000000-0000-0000-0000-000000000000'
+    })
+
+    assert.equal(res.statusCode, 404)
+    const body = res.json()
+    assert.equal(body.error, 'Todo not found')
+    assert.equal(body.code, 'NOT_FOUND')
+    assert.equal(body.statusCode, 404)
+  })
+
+  it('returns 400 for invalid UUID', async () => {
+    const res = await fastify.inject({
+      method: 'DELETE',
+      url: '/api/todos/not-a-uuid'
+    })
+
+    assert.equal(res.statusCode, 400)
+    const body = res.json()
+    assert.ok(body.error)
+    assert.equal(body.code, 'VALIDATION_ERROR')
+    assert.equal(body.statusCode, 400)
+  })
+
+  it('todo is actually removed from database after delete', async () => {
+    const created = await fastify.inject({
+      method: 'POST',
+      url: '/api/todos',
+      payload: { text: 'Delete and verify' }
+    })
+    const todo = created.json()
+
+    await fastify.inject({
+      method: 'DELETE',
+      url: `/api/todos/${todo.id}`
+    })
+
+    const getRes = await fastify.inject({ method: 'GET', url: '/api/todos' })
+    const todos = getRes.json()
+    assert.equal(todos.length, 0, 'todo should be removed from database')
+  })
+})

@@ -71,6 +71,9 @@ info "Postgres is ready."
 
 # ---------- dependencies ----------
 
+info "Installing root dependencies..."
+npm install
+
 info "Installing server dependencies..."
 npm --prefix server install
 

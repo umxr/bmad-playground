@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$(dirname "$SCRIPT_DIR")"
+
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -34,6 +37,10 @@ info "Setting up environment files..."
 
 copy_env() {
   local dir="$1"
+  if [ ! -f "$dir/.env.example" ]; then
+    warn "No .env.example found in $dir — skipping"
+    return
+  fi
   if [ ! -f "$dir/.env" ]; then
     cp "$dir/.env.example" "$dir/.env"
     info "Created $dir/.env from .env.example"
@@ -53,7 +60,7 @@ $COMPOSE_CMD up -d
 
 info "Waiting for Postgres to be ready..."
 RETRIES=30
-until $COMPOSE_CMD exec db pg_isready -U postgres >/dev/null 2>&1; do
+until $COMPOSE_CMD exec -T db pg_isready -U postgres >/dev/null 2>&1; do
   RETRIES=$((RETRIES - 1))
   if [ "$RETRIES" -le 0 ]; then
     error "Postgres did not become ready in time. Check 'docker compose logs db'."

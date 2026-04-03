@@ -47,3 +47,21 @@
 - Skeleton flash race near 100ms boundary — skeleton can appear for one frame if data arrives just after threshold. Inherent to timeout approach, likely imperceptible [client/src/App.tsx]
 - Dynamic `aria-label` on `<ul>` between "Loading tasks" and "Task list" — `aria-busy` attribute would be more robust for screen readers [client/src/components/TaskList.tsx]
 - No test coverage for create-todo error + retry flow in App.test.tsx — tied to retry implementation fix [client/src/App.test.tsx]
+
+## Deferred from: code review of 3-2-resilient-error-handling-network-recovery (2026-04-03)
+
+- "tap to" text missing from error messages — InlineError renders "retry" button, not "tap to retry" as in AC text. Pre-existing from Story 3.1 InlineError design [client/src/components/InlineError.tsx]
+- TaskItem `isDeleting` state never resets on delete failure — todo reappears but stuck at opacity:0 with disabled delete button. Pre-existing from Story 2.2 [client/src/components/TaskItem.tsx]
+- `pendingToggleId` only tracks one concurrent toggle — rapid toggles on different tasks only disable the last one. Pre-existing design limitation [client/src/App.tsx]
+- `VITE_API_URL` trailing slash produces double-slash in URLs — URL concatenation existed before this story [client/src/api/todoApi.ts]
+
+## Deferred from: code review of 3-3-responsive-polish-accessibility-touch-optimization (2026-04-03)
+
+- Stale retry closure captures original `completed` value — guarded by `clearTaskError` at start of `handleToggle`, low risk but fragile closure pattern [client/src/App.tsx]
+- `pendingToggleId` only tracks single concurrent mutation — rapid toggles on different tasks only disable the last one. Pre-existing design limitation [client/src/App.tsx]
+- `fetchWithTimeout` calls fetch on already-aborted signal — wasteful but functional, cosmetic issue in story 3-2 code [client/src/api/todoApi.ts]
+- Module-level throw in todoApi.ts crashes entire app if `VITE_API_URL` missing — no graceful degradation, deliberate fail-fast from story 3-2 [client/src/api/todoApi.ts]
+- Orphaned `taskErrors` for deleted/removed todos persist in memory — no cleanup when todo disappears from the todos array, story 3-2 code [client/src/App.tsx]
+- Rapid toggle-then-delete on same task overwrites first error — Map uses `todo.id` as key, concurrent failures on same task lose the first error [client/src/App.tsx]
+- `handleResponse` throws SyntaxError on non-JSON success body — no try/catch on success path `res.json()`, low probability [client/src/api/todoApi.ts]
+- InlineError fade-out setTimeout not cleaned up on unmount — `handleRetry` setTimeout has no useEffect cleanup, React 18+ tolerant [client/src/components/InlineError.tsx]

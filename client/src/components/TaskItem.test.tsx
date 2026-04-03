@@ -116,4 +116,55 @@ describe('TaskItem', () => {
     render(<TaskItem todo={completedTodo} {...defaultProps} />)
     expect(screen.getByLabelText('Mark "Fix login bug" as incomplete')).toBeInTheDocument()
   })
+
+  it('delete button has group-focus-within class for keyboard discoverability', () => {
+    render(<TaskItem todo={activeTodo} {...defaultProps} />)
+    const deleteBtn = screen.getByLabelText('Delete task: Buy groceries')
+    expect(deleteBtn.className).toContain('sm:group-focus-within:opacity-100')
+  })
+
+  it('resets isDeleting state when deleteError prop becomes true', async () => {
+    const user = userEvent.setup()
+    const { rerender } = render(
+      <TaskItem todo={activeTodo} {...defaultProps} deleteError={false} />,
+    )
+    const deleteBtn = screen.getByLabelText('Delete task: Buy groceries')
+    await user.click(deleteBtn)
+
+    // After clicking delete, button should be disabled (isDeleting = true)
+    expect(deleteBtn).toBeDisabled()
+
+    // Simulate delete failure by setting deleteError to true
+    rerender(<TaskItem todo={activeTodo} {...defaultProps} deleteError={true} />)
+
+    // isDeleting should reset — button should be enabled again
+    await waitFor(() => {
+      expect(screen.getByLabelText('Delete task: Buy groceries')).not.toBeDisabled()
+    })
+  })
+
+  it('does not use inline style for opacity or transition', () => {
+    render(<TaskItem todo={activeTodo} {...defaultProps} />)
+    const li = screen.getByRole('listitem')
+    expect(li).not.toHaveAttribute('style')
+  })
+
+  it('uses specific transition properties instead of transition-all on text span', () => {
+    render(<TaskItem todo={activeTodo} {...defaultProps} />)
+    const text = screen.getByText('Buy groceries')
+    expect(text.className).toContain('transition-[opacity,text-decoration-color]')
+    expect(text.className).not.toContain('transition-all')
+  })
+
+  it('has active:opacity-80 on checkbox for tap feedback', () => {
+    render(<TaskItem todo={activeTodo} {...defaultProps} />)
+    const checkbox = screen.getByRole('checkbox')
+    expect(checkbox.className).toContain('active:opacity-80')
+  })
+
+  it('has active:opacity-80 on delete button for tap feedback', () => {
+    render(<TaskItem todo={activeTodo} {...defaultProps} />)
+    const deleteBtn = screen.getByLabelText('Delete task: Buy groceries')
+    expect(deleteBtn.className).toContain('active:opacity-80')
+  })
 })

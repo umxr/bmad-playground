@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi } from 'vitest'
 import { TaskList } from './TaskList'
 import type { Todo } from '../types/todo'
+import type { TaskError } from '../App'
 
 const mockTodos: Todo[] = [
   { id: '1', text: 'Buy groceries', completed: false, createdAt: '2026-04-01T10:00:00.000Z' },
@@ -69,5 +70,80 @@ describe('TaskList', () => {
     render(<TaskList todos={mockTodos} onToggle={vi.fn()} onDelete={vi.fn()} showSkeleton={false} />)
     expect(screen.getByRole('list', { name: 'Task list' })).toBeInTheDocument()
     expect(screen.getByText('Buy groceries')).toBeInTheDocument()
+  })
+
+  it('renders InlineError below a task when taskErrors has an entry for that task', () => {
+    const taskErrors = new Map<string, TaskError>()
+    taskErrors.set('1', { message: "Couldn't update", retry: vi.fn() })
+
+    render(
+      <TaskList
+        todos={mockTodos}
+        onToggle={vi.fn()}
+        onDelete={vi.fn()}
+        taskErrors={taskErrors}
+      />,
+    )
+
+    const alert = screen.getByRole('alert')
+    expect(alert).toBeInTheDocument()
+    expect(alert.textContent).toContain("Couldn't update")
+  })
+
+  it('renders multiple InlineErrors for different tasks', () => {
+    const taskErrors = new Map<string, TaskError>()
+    taskErrors.set('1', { message: "Couldn't update", retry: vi.fn() })
+    taskErrors.set('2', { message: "Couldn't delete", retry: vi.fn() })
+
+    render(
+      <TaskList
+        todos={mockTodos}
+        onToggle={vi.fn()}
+        onDelete={vi.fn()}
+        taskErrors={taskErrors}
+      />,
+    )
+
+    const alerts = screen.getAllByRole('alert')
+    expect(alerts).toHaveLength(2)
+    expect(screen.getByText(/Couldn't update/)).toBeInTheDocument()
+    expect(screen.getByText(/Couldn't delete/)).toBeInTheDocument()
+  })
+
+  it('calls retry callback when retry button is clicked on per-task error', async () => {
+    const user = userEvent.setup()
+    const retry = vi.fn()
+    const taskErrors = new Map<string, TaskError>()
+    taskErrors.set('1', { message: "Couldn't update", retry })
+
+    render(
+      <TaskList
+        todos={mockTodos}
+        onToggle={vi.fn()}
+        onDelete={vi.fn()}
+        taskErrors={taskErrors}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: /retry/i }))
+    // InlineError fades out then calls onRetry after 100ms
+    await waitFor(() => {
+      expect(retry).toHaveBeenCalledOnce()
+    })
+  })
+
+  it('does not render InlineError when taskErrors is empty', () => {
+    const taskErrors = new Map<string, TaskError>()
+
+    render(
+      <TaskList
+        todos={mockTodos}
+        onToggle={vi.fn()}
+        onDelete={vi.fn()}
+        taskErrors={taskErrors}
+      />,
+    )
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 })

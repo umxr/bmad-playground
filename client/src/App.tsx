@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { TaskInput } from './components/TaskInput'
 import { TaskList } from './components/TaskList'
 import { EmptyState } from './components/EmptyState'
@@ -8,6 +8,12 @@ import { useCreateTodo } from './hooks/useCreateTodo'
 import { useToggleTodo } from './hooks/useToggleTodo'
 import { useDeleteTodo } from './hooks/useDeleteTodo'
 
+export interface TaskError {
+  type: 'toggle' | 'delete'
+  message: string
+  retry: () => void
+}
+
 function App() {
   const { data: todos = [], isLoading, error, refetch } = useTodos()
   const createTodo = useCreateTodo()
@@ -15,6 +21,7 @@ function App() {
   const deleteTodo = useDeleteTodo()
   const [showSkeleton, setShowSkeleton] = useState(false)
   const lastAddedText = useRef('')
+  const [taskErrors, setTaskErrors] = useState<Map<string, TaskError>>(new Map())
 
   useEffect(() => {
     if (!isLoading) {
@@ -25,17 +32,52 @@ function App() {
     return () => clearTimeout(timer)
   }, [isLoading])
 
+  const clearTaskError = useCallback((id: string) => {
+    setTaskErrors(prev => {
+      if (!prev.has(id)) return prev
+      const next = new Map(prev)
+      next.delete(id)
+      return next
+    })
+  }, [])
+
   function handleAdd(text: string) {
     lastAddedText.current = text
     createTodo.mutate(text)
   }
 
   function handleToggle(id: string, completed: boolean) {
-    toggleTodo.mutate({ id, completed })
+    clearTaskError(id)
+    toggleTodo.mutate({ id, completed }, {
+      onError: () => {
+        setTaskErrors(prev => {
+          const next = new Map(prev)
+          next.set(id, {
+            type: 'toggle',
+            message: "Couldn't update",
+            retry: () => handleToggle(id, completed),
+          })
+          return next
+        })
+      },
+    })
   }
 
   function handleDelete(id: string) {
-    deleteTodo.mutate(id)
+    clearTaskError(id)
+    deleteTodo.mutate(id, {
+      onError: () => {
+        setTaskErrors(prev => {
+          const next = new Map(prev)
+          next.set(id, {
+            type: 'delete',
+            message: "Couldn't delete",
+            retry: () => handleDelete(id),
+          })
+          return next
+        })
+      },
+    })
   }
 
   return (
@@ -58,19 +100,8 @@ function App() {
           onDelete={handleDelete}
           pendingToggleId={toggleTodo.isPending ? toggleTodo.variables?.id : undefined}
           showSkeleton={showSkeleton && todos.length === 0}
+          taskErrors={taskErrors}
         />
-        {toggleTodo.error && (
-          <InlineError
-            message="Couldn't update task"
-            onRetry={() => { if (toggleTodo.variables) toggleTodo.mutate(toggleTodo.variables) }}
-          />
-        )}
-        {deleteTodo.error && (
-          <InlineError
-            message="Couldn't delete task"
-            onRetry={() => { if (deleteTodo.variables) deleteTodo.mutate(deleteTodo.variables) }}
-          />
-        )}
       </main>
     </div>
   )

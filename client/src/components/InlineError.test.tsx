@@ -51,4 +51,17 @@ describe('InlineError', () => {
     const alert = screen.getByRole('alert')
     expect(alert).toHaveClass('opacity-0')
   })
+
+  it('retry button meets 44x44px minimum touch target size', () => {
+    render(<InlineError message="Couldn't load tasks" onRetry={vi.fn()} />)
+    const retryBtn = screen.getByRole('button', { name: /retry/i })
+    expect(retryBtn).toHaveClass('min-h-[44px]')
+    expect(retryBtn).toHaveClass('min-w-[44px]')
+  })
+
+  it('retry button has active state for tap feedback', () => {
+    render(<InlineError message="Couldn't load tasks" onRetry={vi.fn()} />)
+    const retryBtn = screen.getByRole('button', { name: /retry/i })
+    expect(retryBtn.className).toContain('active:opacity-70')
+  })
 })

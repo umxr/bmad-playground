@@ -27,7 +27,7 @@ export function InlineError({ message, onRetry }: InlineErrorProps) {
       <button
         type="button"
         onClick={handleRetry}
-        className="underline hover:opacity-80 focus-visible:ring-2 focus-visible:ring-warm-accent focus-visible:ring-offset-2"
+        className="underline hover:opacity-80 active:opacity-70 focus-visible:ring-2 focus-visible:ring-warm-accent focus-visible:ring-offset-2 inline-flex items-center min-h-[44px] min-w-[44px]"
       >
         retry
       </button>

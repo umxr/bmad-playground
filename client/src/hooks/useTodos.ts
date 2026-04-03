@@ -4,6 +4,6 @@ import { getTodos } from '../api/todoApi'
 export function useTodos() {
   return useQuery({
     queryKey: ['todos'],
-    queryFn: getTodos,
+    queryFn: ({ signal }) => getTodos(signal),
   })
 }

@@ -16,6 +16,13 @@ body {
   color: var(--color-warm-text);
 }
 
+button,
+[role="checkbox"],
+input,
+a {
+  touch-action: manipulation;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition-duration: 0ms !important;

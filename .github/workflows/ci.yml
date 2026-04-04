@@ -119,8 +119,6 @@ jobs:
           POSTGRES_DB: bmad_playground
         ports:
           - 5433:5432
-        volumes:
-          - ${{ github.workspace }}/db/init.sql:/docker-entrypoint-initdb.d/init.sql
         options: >-
           --health-cmd "pg_isready -U postgres"
           --health-interval 10s
@@ -129,6 +127,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Initialize database schema
+        run: PGPASSWORD=postgres psql -h localhost -p 5433 -U postgres -d bmad_playground -f db/init.sql
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

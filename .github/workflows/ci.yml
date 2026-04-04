@@ -149,6 +149,8 @@ jobs:
 
       - name: Test client
         run: npm test --prefix client
+        env:
+          VITE_API_URL: http://localhost:3000/api
 
       - name: Test server
         run: npm test --prefix server

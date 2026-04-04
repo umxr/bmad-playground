@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-warm-bg: #f5f0eb;
@@ -17,7 +17,7 @@ body {
 }
 
 button,
-[role="checkbox"],
+[role='checkbox'],
 input,
 a {
   touch-action: manipulation;

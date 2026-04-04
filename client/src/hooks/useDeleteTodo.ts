@@ -10,9 +10,7 @@ export function useDeleteTodo() {
     onMutate: async (id) => {
       await queryClient.cancelQueries({ queryKey: ['todos'] })
       const previous = queryClient.getQueryData<Todo[]>(['todos'])
-      queryClient.setQueryData<Todo[]>(['todos'], (old) =>
-        old?.filter((t) => t.id !== id),
-      )
+      queryClient.setQueryData<Todo[]>(['todos'], (old) => old?.filter((t) => t.id !== id))
       return { previous }
     },
     onError: (_err, _id, context) => {

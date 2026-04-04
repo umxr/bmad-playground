@@ -7,13 +7,13 @@ const schema = {
   properties: {
     DATABASE_URL: { type: 'string' },
     CORS_ORIGIN: { type: 'string' },
-    PORT: { type: 'integer', default: 3000 }
-  }
+    PORT: { type: 'integer', default: 3000 },
+  },
 }
 
 export default fp(async (fastify) => {
   await fastify.register(fastifyEnv, {
     schema,
-    dotenv: true
+    dotenv: true,
   })
 })

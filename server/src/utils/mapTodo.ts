@@ -17,6 +17,6 @@ export function mapTodo(row: TodoRow): TodoResponse {
     id: row.id,
     text: row.text,
     completed: row.completed,
-    createdAt: row.created_at.toISOString()
+    createdAt: row.created_at.toISOString(),
   }
 }

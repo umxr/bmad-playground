@@ -19,7 +19,7 @@ export async function createTodo(
     return reply.status(400).send({
       error: 'Text is required',
       code: 'VALIDATION_ERROR',
-      statusCode: 400
+      statusCode: 400,
     })
   }
 
@@ -53,10 +53,9 @@ export async function deleteTodo(
   request: FastifyRequest<{ Params: { id: string } }>,
   reply: FastifyReply
 ) {
-  const { rowCount } = await fastify.pg.query(
-    'DELETE FROM todos WHERE id = $1',
-    [request.params.id]
-  )
+  const { rowCount } = await fastify.pg.query('DELETE FROM todos WHERE id = $1', [
+    request.params.id,
+  ])
 
   if (!rowCount) {
     return reply.code(404).send({ error: 'Todo not found', code: 'NOT_FOUND', statusCode: 404 })

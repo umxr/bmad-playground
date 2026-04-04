@@ -8,7 +8,7 @@ if (!API_URL) {
 async function fetchWithTimeout(
   input: RequestInfo | URL,
   init?: RequestInit,
-  timeoutMs = 8000,
+  timeoutMs = 8000
 ): Promise<Response> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
@@ -37,7 +37,9 @@ async function handleResponse<T>(res: Response): Promise<T> {
     try {
       const body = await res.json()
       if (body.error) message = body.error
-    } catch { /* response wasn't JSON, use default message */ }
+    } catch {
+      /* response wasn't JSON, use default message */
+    }
     throw new Error(message)
   }
   return res.json()
@@ -75,7 +77,9 @@ export async function deleteTodo(id: string): Promise<void> {
     try {
       const body = await res.json()
       if (body.error) message = body.error
-    } catch { /* response wasn't JSON, use default message */ }
+    } catch {
+      /* response wasn't JSON, use default message */
+    }
     throw new Error(message)
   }
 }

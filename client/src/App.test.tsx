@@ -18,7 +18,7 @@ function renderApp() {
   return render(
     <QueryClientProvider client={queryClient}>
       <App />
-    </QueryClientProvider>,
+    </QueryClientProvider>
   )
 }
 
@@ -34,7 +34,7 @@ beforeEach(() => {
     vi.fn().mockResolvedValue({
       ok: true,
       json: () => Promise.resolve([]),
-    }),
+    })
   )
 })
 
@@ -78,10 +78,7 @@ describe('App', () => {
   })
 
   it('shows skeleton when fetch takes longer than 100ms', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockReturnValue(new Promise(() => {})),
-    )
+    vi.stubGlobal('fetch', vi.fn().mockReturnValue(new Promise(() => {})))
     renderApp()
     vi.advanceTimersByTime(150)
     await waitFor(() => {
@@ -99,7 +96,7 @@ describe('App', () => {
       vi.fn().mockResolvedValue({
         ok: false,
         json: () => Promise.resolve({ error: 'Server error' }),
-      }),
+      })
     )
     renderApp()
     await waitFor(() => {
@@ -114,7 +111,7 @@ describe('App', () => {
       vi.fn().mockResolvedValue({
         ok: false,
         json: () => Promise.resolve({ error: 'Server error' }),
-      }),
+      })
     )
     renderApp()
     await waitFor(() => {
@@ -131,7 +128,7 @@ describe('App', () => {
           Promise.resolve([
             { id: '1', text: 'Test task', completed: false, createdAt: '2026-04-01T10:00:00.000Z' },
           ]),
-      }),
+      })
     )
     renderApp()
     await waitFor(() => {
@@ -144,7 +141,7 @@ describe('Per-task error display', () => {
   it('shows InlineError below task when toggle fails', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockImplementation((url: string, init?: RequestInit) => {
+      vi.fn().mockImplementation((_url: string, init?: RequestInit) => {
         if (init?.method === 'PATCH') {
           return Promise.resolve({
             ok: false,
@@ -155,7 +152,7 @@ describe('Per-task error display', () => {
           ok: true,
           json: () => Promise.resolve(mockTodos),
         })
-      }),
+      })
     )
 
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
@@ -176,7 +173,7 @@ describe('Per-task error display', () => {
   it('shows InlineError below task when delete fails', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockImplementation((url: string, init?: RequestInit) => {
+      vi.fn().mockImplementation((_url: string, init?: RequestInit) => {
         if (init?.method === 'DELETE') {
           return Promise.resolve({
             ok: false,
@@ -187,7 +184,7 @@ describe('Per-task error display', () => {
           ok: true,
           json: () => Promise.resolve(mockTodos),
         })
-      }),
+      })
     )
 
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
@@ -208,7 +205,7 @@ describe('Per-task error display', () => {
   it('shows multiple per-task errors simultaneously', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockImplementation((url: string, init?: RequestInit) => {
+      vi.fn().mockImplementation((_url: string, init?: RequestInit) => {
         if (init?.method === 'PATCH') {
           return Promise.resolve({
             ok: false,
@@ -225,7 +222,7 @@ describe('Per-task error display', () => {
           ok: true,
           json: () => Promise.resolve(mockTodos),
         })
-      }),
+      })
     )
 
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
@@ -257,7 +254,7 @@ describe('Per-task error display', () => {
     let patchCallCount = 0
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockImplementation((url: string, init?: RequestInit) => {
+      vi.fn().mockImplementation((_url: string, init?: RequestInit) => {
         if (init?.method === 'PATCH') {
           patchCallCount++
           if (patchCallCount === 1) {
@@ -276,7 +273,7 @@ describe('Per-task error display', () => {
           ok: true,
           json: () => Promise.resolve(mockTodos),
         })
-      }),
+      })
     )
 
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
@@ -310,7 +307,7 @@ describe('Keyboard tab order', () => {
       vi.fn().mockResolvedValue({
         ok: true,
         json: () => Promise.resolve(mockTodos),
-      }),
+      })
     )
 
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
@@ -346,7 +343,7 @@ describe('TaskList per-task error rendering', () => {
   it('renders InlineError below the correct TaskItem', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockImplementation((url: string, init?: RequestInit) => {
+      vi.fn().mockImplementation((_url: string, init?: RequestInit) => {
         if (init?.method === 'PATCH') {
           return Promise.resolve({
             ok: false,
@@ -357,7 +354,7 @@ describe('TaskList per-task error rendering', () => {
           ok: true,
           json: () => Promise.resolve(mockTodos),
         })
-      }),
+      })
     )
 
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })

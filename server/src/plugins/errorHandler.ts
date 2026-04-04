@@ -11,7 +11,7 @@ export default fp(async (fastify) => {
     reply.status(statusCode).send({
       error: statusCode >= 500 ? 'Internal Server Error' : error.message,
       code,
-      statusCode
+      statusCode,
     })
   })
 })

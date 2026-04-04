@@ -1,24 +1,38 @@
 import { FastifyPluginAsync } from 'fastify'
-import { getTodosResponseSchema, todoResponseSchema, createTodoBodySchema, todoParamsSchema, updateTodoBodySchema } from './schemas'
+import {
+  getTodosResponseSchema,
+  todoResponseSchema,
+  createTodoBodySchema,
+  todoParamsSchema,
+  updateTodoBodySchema,
+} from './schemas'
 import { getTodos, createTodo, updateTodo, deleteTodo } from './handlers'
 
 const todos: FastifyPluginAsync = async (fastify) => {
-  fastify.get('/', {
-    schema: {
-      response: { 200: getTodosResponseSchema }
+  fastify.get(
+    '/',
+    {
+      schema: {
+        response: { 200: getTodosResponseSchema },
+      },
+    },
+    async (_request, _reply) => {
+      return getTodos(fastify)
     }
-  }, async (_request, _reply) => {
-    return getTodos(fastify)
-  })
+  )
 
-  fastify.post('/', {
-    schema: {
-      body: createTodoBodySchema,
-      response: { 201: todoResponseSchema }
+  fastify.post(
+    '/',
+    {
+      schema: {
+        body: createTodoBodySchema,
+        response: { 201: todoResponseSchema },
+      },
+    },
+    async (request, reply) => {
+      return createTodo(fastify, request as Parameters<typeof createTodo>[1], reply)
     }
-  }, async (request, reply) => {
-    return createTodo(fastify, request as any, reply)
-  })
+  )
 
   fastify.patch<{ Params: { id: string }; Body: { completed: boolean } }>(
     '/:id',
@@ -26,8 +40,8 @@ const todos: FastifyPluginAsync = async (fastify) => {
       schema: {
         params: todoParamsSchema,
         body: updateTodoBodySchema,
-        response: { 200: todoResponseSchema }
-      }
+        response: { 200: todoResponseSchema },
+      },
     },
     async (request, reply) => updateTodo(fastify, request, reply)
   )
@@ -37,8 +51,8 @@ const todos: FastifyPluginAsync = async (fastify) => {
     {
       schema: {
         params: todoParamsSchema,
-        response: { 204: { type: 'null' } }
-      }
+        response: { 204: { type: 'null' } },
+      },
     },
     async (request, reply) => deleteTodo(fastify, request, reply)
   )

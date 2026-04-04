@@ -14,9 +14,20 @@ interface TaskListProps {
   taskErrors?: Map<string, TaskError>
 }
 
-export function TaskList({ todos, onToggle, onDelete, pendingToggleId, showSkeleton, taskErrors }: TaskListProps) {
+export function TaskList({
+  todos,
+  onToggle,
+  onDelete,
+  pendingToggleId,
+  showSkeleton,
+  taskErrors,
+}: TaskListProps) {
   return (
-    <ul role="list" aria-label={showSkeleton ? 'Loading tasks' : 'Task list'} className="flex flex-col gap-2">
+    <ul
+      role="list"
+      aria-label={showSkeleton ? 'Loading tasks' : 'Task list'}
+      className="flex flex-col gap-2"
+    >
       {showSkeleton ? (
         <SkeletonLoader />
       ) : (

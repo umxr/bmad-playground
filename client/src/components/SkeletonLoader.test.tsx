@@ -30,7 +30,7 @@ describe('SkeletonLoader', () => {
     render(
       <ul>
         <SkeletonLoader />
-      </ul>,
+      </ul>
     )
     const items = screen.getAllByRole('listitem')
     expect(items).toHaveLength(3)

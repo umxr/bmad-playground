@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import type { Todo } from '../types/todo'
 
 interface TaskItemProps {
@@ -9,14 +9,18 @@ interface TaskItemProps {
   deleteError?: boolean
 }
 
-export function TaskItem({ todo, onToggle, onDelete, isTogglePending, deleteError }: TaskItemProps) {
+export function TaskItem({
+  todo,
+  onToggle,
+  onDelete,
+  isTogglePending,
+  deleteError,
+}: TaskItemProps) {
   const [isDeleting, setIsDeleting] = useState(false)
 
-  useEffect(() => {
-    if (isDeleting && deleteError) {
-      setIsDeleting(false)
-    }
-  }, [isDeleting, deleteError])
+  if (isDeleting && deleteError) {
+    setIsDeleting(false)
+  }
 
   function handleDeleteClick() {
     if (isDeleting) return

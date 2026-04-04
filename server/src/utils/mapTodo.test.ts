@@ -8,7 +8,7 @@ describe('mapTodo', () => {
       id: '550e8400-e29b-41d4-a716-446655440000',
       text: 'Buy groceries',
       completed: false,
-      created_at: new Date('2026-03-31T12:00:00.000Z')
+      created_at: new Date('2026-03-31T12:00:00.000Z'),
     }
 
     const result = mapTodo(dbRow)
@@ -17,7 +17,7 @@ describe('mapTodo', () => {
       id: '550e8400-e29b-41d4-a716-446655440000',
       text: 'Buy groceries',
       completed: false,
-      createdAt: '2026-03-31T12:00:00.000Z'
+      createdAt: '2026-03-31T12:00:00.000Z',
     })
   })
 
@@ -26,7 +26,7 @@ describe('mapTodo', () => {
       id: 'abc-123',
       text: 'Test task',
       completed: true,
-      created_at: new Date('2026-01-15T08:30:00.000Z')
+      created_at: new Date('2026-01-15T08:30:00.000Z'),
     }
 
     const result = mapTodo(dbRow)
@@ -40,7 +40,7 @@ describe('mapTodo', () => {
       id: 'test-id',
       text: 'Some task',
       completed: true,
-      created_at: new Date('2026-06-01T00:00:00.000Z')
+      created_at: new Date('2026-06-01T00:00:00.000Z'),
     }
 
     const result = mapTodo(dbRow)

@@ -67,22 +67,19 @@ describe('TaskList', () => {
   })
 
   it('renders todo items when showSkeleton is false', () => {
-    render(<TaskList todos={mockTodos} onToggle={vi.fn()} onDelete={vi.fn()} showSkeleton={false} />)
+    render(
+      <TaskList todos={mockTodos} onToggle={vi.fn()} onDelete={vi.fn()} showSkeleton={false} />
+    )
     expect(screen.getByRole('list', { name: 'Task list' })).toBeInTheDocument()
     expect(screen.getByText('Buy groceries')).toBeInTheDocument()
   })
 
   it('renders InlineError below a task when taskErrors has an entry for that task', () => {
     const taskErrors = new Map<string, TaskError>()
-    taskErrors.set('1', { message: "Couldn't update", retry: vi.fn() })
+    taskErrors.set('1', { type: 'toggle', message: "Couldn't update", retry: vi.fn() })
 
     render(
-      <TaskList
-        todos={mockTodos}
-        onToggle={vi.fn()}
-        onDelete={vi.fn()}
-        taskErrors={taskErrors}
-      />,
+      <TaskList todos={mockTodos} onToggle={vi.fn()} onDelete={vi.fn()} taskErrors={taskErrors} />
     )
 
     const alert = screen.getByRole('alert')
@@ -92,16 +89,11 @@ describe('TaskList', () => {
 
   it('renders multiple InlineErrors for different tasks', () => {
     const taskErrors = new Map<string, TaskError>()
-    taskErrors.set('1', { message: "Couldn't update", retry: vi.fn() })
-    taskErrors.set('2', { message: "Couldn't delete", retry: vi.fn() })
+    taskErrors.set('1', { type: 'toggle', message: "Couldn't update", retry: vi.fn() })
+    taskErrors.set('2', { type: 'delete', message: "Couldn't delete", retry: vi.fn() })
 
     render(
-      <TaskList
-        todos={mockTodos}
-        onToggle={vi.fn()}
-        onDelete={vi.fn()}
-        taskErrors={taskErrors}
-      />,
+      <TaskList todos={mockTodos} onToggle={vi.fn()} onDelete={vi.fn()} taskErrors={taskErrors} />
     )
 
     const alerts = screen.getAllByRole('alert')
@@ -114,15 +106,10 @@ describe('TaskList', () => {
     const user = userEvent.setup()
     const retry = vi.fn()
     const taskErrors = new Map<string, TaskError>()
-    taskErrors.set('1', { message: "Couldn't update", retry })
+    taskErrors.set('1', { type: 'toggle', message: "Couldn't update", retry })
 
     render(
-      <TaskList
-        todos={mockTodos}
-        onToggle={vi.fn()}
-        onDelete={vi.fn()}
-        taskErrors={taskErrors}
-      />,
+      <TaskList todos={mockTodos} onToggle={vi.fn()} onDelete={vi.fn()} taskErrors={taskErrors} />
     )
 
     await user.click(screen.getByRole('button', { name: /retry/i }))
@@ -136,12 +123,7 @@ describe('TaskList', () => {
     const taskErrors = new Map<string, TaskError>()
 
     render(
-      <TaskList
-        todos={mockTodos}
-        onToggle={vi.fn()}
-        onDelete={vi.fn()}
-        taskErrors={taskErrors}
-      />,
+      <TaskList todos={mockTodos} onToggle={vi.fn()} onDelete={vi.fn()} taskErrors={taskErrors} />
     )
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()

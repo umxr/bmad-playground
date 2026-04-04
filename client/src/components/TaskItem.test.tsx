@@ -126,7 +126,7 @@ describe('TaskItem', () => {
   it('resets isDeleting state when deleteError prop becomes true', async () => {
     const user = userEvent.setup()
     const { rerender } = render(
-      <TaskItem todo={activeTodo} {...defaultProps} deleteError={false} />,
+      <TaskItem todo={activeTodo} {...defaultProps} deleteError={false} />
     )
     const deleteBtn = screen.getByLabelText('Delete task: Buy groceries')
     await user.click(deleteBtn)

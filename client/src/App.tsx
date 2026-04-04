@@ -24,16 +24,16 @@ function App() {
   const [taskErrors, setTaskErrors] = useState<Map<string, TaskError>>(new Map())
 
   useEffect(() => {
-    if (!isLoading) {
-      setShowSkeleton(false)
-      return
-    }
+    if (!isLoading) return
     const timer = setTimeout(() => setShowSkeleton(true), 100)
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(timer)
+      setShowSkeleton(false)
+    }
   }, [isLoading])
 
   const clearTaskError = useCallback((id: string) => {
-    setTaskErrors(prev => {
+    setTaskErrors((prev) => {
       if (!prev.has(id)) return prev
       const next = new Map(prev)
       next.delete(id)
@@ -48,26 +48,29 @@ function App() {
 
   function handleToggle(id: string, completed: boolean) {
     clearTaskError(id)
-    toggleTodo.mutate({ id, completed }, {
-      onError: () => {
-        setTaskErrors(prev => {
-          const next = new Map(prev)
-          next.set(id, {
-            type: 'toggle',
-            message: "Couldn't update",
-            retry: () => handleToggle(id, completed),
+    toggleTodo.mutate(
+      { id, completed },
+      {
+        onError: () => {
+          setTaskErrors((prev) => {
+            const next = new Map(prev)
+            next.set(id, {
+              type: 'toggle',
+              message: "Couldn't update",
+              retry: () => handleToggle(id, completed),
+            })
+            return next
           })
-          return next
-        })
-      },
-    })
+        },
+      }
+    )
   }
 
   function handleDelete(id: string) {
     clearTaskError(id)
     deleteTodo.mutate(id, {
       onError: () => {
-        setTaskErrors(prev => {
+        setTaskErrors((prev) => {
           const next = new Map(prev)
           next.set(id, {
             type: 'delete',
@@ -88,11 +91,12 @@ function App() {
           <TaskInput onAdd={handleAdd} />
         </div>
         {createTodo.error && (
-          <InlineError message="Couldn't add task" onRetry={() => createTodo.mutate(lastAddedText.current)} />
+          <InlineError
+            message="Couldn't add task"
+            onRetry={() => createTodo.mutate(lastAddedText.current)}
+          />
         )}
-        {error && (
-          <InlineError message="Couldn't load tasks" onRetry={() => refetch()} />
-        )}
+        {error && <InlineError message="Couldn't load tasks" onRetry={() => refetch()} />}
         {!isLoading && !error && todos.length === 0 && <EmptyState />}
         <TaskList
           todos={todos}

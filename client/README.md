@@ -4,15 +4,15 @@ React 19 frontend for the bmad-playground todo application. Built with Vite, sty
 
 ## Tech Stack
 
-| Technology | Purpose |
-|-----------|---------|
-| React 19 | UI library |
-| TypeScript | Type safety |
-| Vite 8 | Bundler and dev server |
-| Tailwind CSS 4 | Utility-first styling |
+| Technology             | Purpose                                |
+| ---------------------- | -------------------------------------- |
+| React 19               | UI library                             |
+| TypeScript             | Type safety                            |
+| Vite 8                 | Bundler and dev server                 |
+| Tailwind CSS 4         | Utility-first styling                  |
 | React Query (TanStack) | Server state, caching, and retry logic |
-| Vitest | Unit testing |
-| Testing Library | Component testing utilities |
+| Vitest                 | Unit testing                           |
+| Testing Library        | Component testing utilities            |
 
 ## Scripts
 
@@ -55,6 +55,6 @@ All components have accompanying `.test.tsx` files with tests using Vitest and T
 
 See `.env.example` for defaults.
 
-| Variable | Description | Default |
-|----------|-------------|---------|
+| Variable       | Description          | Default                     |
+| -------------- | -------------------- | --------------------------- |
 | `VITE_API_URL` | Backend API base URL | `http://localhost:3000/api` |

@@ -3,6 +3,6 @@ import fastifyPostgres from '@fastify/postgres'
 
 export default fp(async (fastify) => {
   await fastify.register(fastifyPostgres, {
-    connectionString: fastify.config.DATABASE_URL
+    connectionString: fastify.config.DATABASE_URL,
   })
 })

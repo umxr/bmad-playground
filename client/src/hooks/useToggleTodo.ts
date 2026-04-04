@@ -12,7 +12,7 @@ export function useToggleTodo() {
       await queryClient.cancelQueries({ queryKey: ['todos'] })
       const previous = queryClient.getQueryData<Todo[]>(['todos'])
       queryClient.setQueryData<Todo[]>(['todos'], (old) =>
-        old?.map((t) => (t.id === id ? { ...t, completed } : t)),
+        old?.map((t) => (t.id === id ? { ...t, completed } : t))
       )
       return { previous }
     },

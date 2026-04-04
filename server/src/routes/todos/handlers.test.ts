@@ -40,9 +40,7 @@ describe('GET /api/todos', () => {
   })
 
   it('returns 200 with array of todos in camelCase when data exists', async () => {
-    await fastify.pg.query(
-      "INSERT INTO todos (text) VALUES ('Buy groceries'), ('Walk the dog')"
-    )
+    await fastify.pg.query("INSERT INTO todos (text) VALUES ('Buy groceries'), ('Walk the dog')")
 
     const res = await fastify.inject({ method: 'GET', url: '/api/todos' })
 
@@ -83,7 +81,7 @@ describe('POST /api/todos', () => {
     const res = await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: { text: 'Buy groceries' }
+      payload: { text: 'Buy groceries' },
     })
 
     assert.equal(res.statusCode, 201)
@@ -99,7 +97,7 @@ describe('POST /api/todos', () => {
     const res = await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: {}
+      payload: {},
     })
 
     assert.equal(res.statusCode, 400)
@@ -113,7 +111,7 @@ describe('POST /api/todos', () => {
     const res = await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: { text: '' }
+      payload: { text: '' },
     })
 
     assert.equal(res.statusCode, 400)
@@ -127,7 +125,7 @@ describe('POST /api/todos', () => {
     const res = await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: { text: '   ' }
+      payload: { text: '   ' },
     })
 
     assert.equal(res.statusCode, 400)
@@ -141,7 +139,7 @@ describe('POST /api/todos', () => {
     const res = await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: { text: 'Test task' }
+      payload: { text: 'Test task' },
     })
 
     const todo = res.json()
@@ -154,7 +152,7 @@ describe('POST /api/todos', () => {
     await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: { text: 'Persisted task' }
+      payload: { text: 'Persisted task' },
     })
 
     const res = await fastify.inject({ method: 'GET', url: '/api/todos' })
@@ -184,7 +182,7 @@ describe('PATCH /api/todos/:id', () => {
     const created = await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: { text: 'Test toggle' }
+      payload: { text: 'Test toggle' },
     })
     const todo = created.json()
     assert.equal(todo.completed, false)
@@ -192,7 +190,7 @@ describe('PATCH /api/todos/:id', () => {
     const res = await fastify.inject({
       method: 'PATCH',
       url: `/api/todos/${todo.id}`,
-      payload: { completed: true }
+      payload: { completed: true },
     })
 
     assert.equal(res.statusCode, 200)
@@ -207,7 +205,7 @@ describe('PATCH /api/todos/:id', () => {
     const created = await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: { text: 'Test toggle back' }
+      payload: { text: 'Test toggle back' },
     })
     const todo = created.json()
 
@@ -215,14 +213,14 @@ describe('PATCH /api/todos/:id', () => {
     await fastify.inject({
       method: 'PATCH',
       url: `/api/todos/${todo.id}`,
-      payload: { completed: true }
+      payload: { completed: true },
     })
 
     // Then toggle back to false
     const res = await fastify.inject({
       method: 'PATCH',
       url: `/api/todos/${todo.id}`,
-      payload: { completed: false }
+      payload: { completed: false },
     })
 
     assert.equal(res.statusCode, 200)
@@ -234,7 +232,7 @@ describe('PATCH /api/todos/:id', () => {
     const res = await fastify.inject({
       method: 'PATCH',
       url: '/api/todos/not-a-uuid',
-      payload: { completed: true }
+      payload: { completed: true },
     })
 
     assert.equal(res.statusCode, 400)
@@ -248,7 +246,7 @@ describe('PATCH /api/todos/:id', () => {
     const res = await fastify.inject({
       method: 'PATCH',
       url: '/api/todos/00000000-0000-0000-0000-000000000000',
-      payload: { completed: true }
+      payload: { completed: true },
     })
 
     assert.equal(res.statusCode, 404)
@@ -262,14 +260,14 @@ describe('PATCH /api/todos/:id', () => {
     const created = await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: { text: 'Test missing field' }
+      payload: { text: 'Test missing field' },
     })
     const todo = created.json()
 
     const res = await fastify.inject({
       method: 'PATCH',
       url: `/api/todos/${todo.id}`,
-      payload: {}
+      payload: {},
     })
 
     assert.equal(res.statusCode, 400)
@@ -283,14 +281,14 @@ describe('PATCH /api/todos/:id', () => {
     const created = await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: { text: 'Test bad type' }
+      payload: { text: 'Test bad type' },
     })
     const todo = created.json()
 
     const res = await fastify.inject({
       method: 'PATCH',
       url: `/api/todos/${todo.id}`,
-      payload: { completed: 'yes' }
+      payload: { completed: 'yes' },
     })
 
     assert.equal(res.statusCode, 400)
@@ -304,14 +302,14 @@ describe('PATCH /api/todos/:id', () => {
     const created = await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: { text: 'Test fields' }
+      payload: { text: 'Test fields' },
     })
     const todo = created.json()
 
     const res = await fastify.inject({
       method: 'PATCH',
       url: `/api/todos/${todo.id}`,
-      payload: { completed: true }
+      payload: { completed: true },
     })
 
     const updated = res.json()
@@ -342,13 +340,13 @@ describe('DELETE /api/todos/:id', () => {
     const created = await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: { text: 'To be deleted' }
+      payload: { text: 'To be deleted' },
     })
     const todo = created.json()
 
     const res = await fastify.inject({
       method: 'DELETE',
-      url: `/api/todos/${todo.id}`
+      url: `/api/todos/${todo.id}`,
     })
 
     assert.equal(res.statusCode, 204)
@@ -358,7 +356,7 @@ describe('DELETE /api/todos/:id', () => {
   it('returns 404 for non-existent todo with valid UUID', async () => {
     const res = await fastify.inject({
       method: 'DELETE',
-      url: '/api/todos/00000000-0000-0000-0000-000000000000'
+      url: '/api/todos/00000000-0000-0000-0000-000000000000',
     })
 
     assert.equal(res.statusCode, 404)
@@ -371,7 +369,7 @@ describe('DELETE /api/todos/:id', () => {
   it('returns 400 for invalid UUID', async () => {
     const res = await fastify.inject({
       method: 'DELETE',
-      url: '/api/todos/not-a-uuid'
+      url: '/api/todos/not-a-uuid',
     })
 
     assert.equal(res.statusCode, 400)
@@ -385,13 +383,13 @@ describe('DELETE /api/todos/:id', () => {
     const created = await fastify.inject({
       method: 'POST',
       url: '/api/todos',
-      payload: { text: 'Delete and verify' }
+      payload: { text: 'Delete and verify' },
     })
     const todo = created.json()
 
     await fastify.inject({
       method: 'DELETE',
-      url: `/api/todos/${todo.id}`
+      url: `/api/todos/${todo.id}`,
     })
 
     const getRes = await fastify.inject({ method: 'GET', url: '/api/todos' })

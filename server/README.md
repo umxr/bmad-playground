@@ -4,15 +4,15 @@ Fastify 5 REST API serving the bmad-playground backend. Handles todo CRUD operat
 
 ## Tech Stack
 
-| Technology | Purpose |
-|-----------|---------|
-| Fastify 5 | Web framework |
-| TypeScript | Type safety |
-| @fastify/postgres | Database integration |
+| Technology        | Purpose                            |
+| ----------------- | ---------------------------------- |
+| Fastify 5         | Web framework                      |
+| TypeScript        | Type safety                        |
+| @fastify/postgres | Database integration               |
 | @fastify/autoload | Automatic plugin and route loading |
-| @fastify/cors | Cross-origin request handling |
-| @fastify/env | Environment variable validation |
-| @fastify/sensible | HTTP error utilities |
+| @fastify/cors     | Cross-origin request handling      |
+| @fastify/env      | Environment variable validation    |
+| @fastify/sensible | HTTP error utilities               |
 
 ## Scripts
 
@@ -48,20 +48,20 @@ src/
 
 All routes are prefixed with `/api` by the autoload configuration.
 
-| Method | Endpoint | Description | Request Body |
-|--------|----------|-------------|-------------|
-| `GET` | `/health` | Health check (verifies DB connectivity) | — |
-| `GET` | `/todos` | Fetch all todos (newest first) | — |
-| `POST` | `/todos` | Create a new todo | `{ "text": "string" }` |
-| `PATCH` | `/todos/:id` | Update completion status | `{ "completed": boolean }` |
-| `DELETE` | `/todos/:id` | Delete a todo | — |
+| Method   | Endpoint     | Description                             | Request Body               |
+| -------- | ------------ | --------------------------------------- | -------------------------- |
+| `GET`    | `/health`    | Health check (verifies DB connectivity) | —                          |
+| `GET`    | `/todos`     | Fetch all todos (newest first)          | —                          |
+| `POST`   | `/todos`     | Create a new todo                       | `{ "text": "string" }`     |
+| `PATCH`  | `/todos/:id` | Update completion status                | `{ "completed": boolean }` |
+| `DELETE` | `/todos/:id` | Delete a todo                           | —                          |
 
 ## Environment Variables
 
 Defined and validated in `src/plugins/env.ts`. See `.env.example` for defaults.
 
-| Variable | Description | Default |
-|----------|-------------|---------|
+| Variable       | Description                  | Default                                                       |
+| -------------- | ---------------------------- | ------------------------------------------------------------- |
 | `DATABASE_URL` | PostgreSQL connection string | `postgres://postgres:postgres@localhost:5433/bmad_playground` |
-| `CORS_ORIGIN` | Allowed origin for CORS | `http://localhost:5173` |
-| `PORT` | Server listen port | `3000` |
+| `CORS_ORIGIN`  | Allowed origin for CORS      | `http://localhost:5173`                                       |
+| `PORT`         | Server listen port           | `3000`                                                        |
